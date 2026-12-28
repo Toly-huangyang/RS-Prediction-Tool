@@ -754,8 +754,9 @@ function note() { const inc = B.some(s => s.P && s.status === "incomplete"), k =
 
 /* ---------- about ---------- */
 $("#methods").innerHTML = `<h2>Intended use</h2><p>For research use only. Not for clinical decision-making.</p>
-<h2>Publication</h2><p>Methods, accuracy and limitations are described in the article:</p><p>${PAPER}. Manuscript under review.</p>
-<h2>Privacy</h2><p>All calculations run in your browser. Nothing you enter or open is sent or stored.</p>`;
+<h2>Reference</h2><p>${PAPER}. <em>Manuscript under review.</em></p>
+<h2>Privacy</h2><p>All calculations are performed locally in your browser. The tool does not upload or retain patient data. Please use de-identified data only.</p>
+<p>This website is hosted on GitHub Pages. GitHub logs visitor IP addresses for security purposes.</p>`;
 $$("[data-help]").forEach(e => e.outerHTML = e.dataset.help === "age" ? AHELP : HELP);
 document.addEventListener("click", e => $$(".help[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }));
 document.addEventListener("keydown", e => { if (e.key === "Escape") $$(".help[open]").forEach(d => { d.open = false; d.firstElementChild.focus(); }); });
